@@ -14,12 +14,12 @@
 window.CONTEUDO = {
 
   // Título que aparece na aba do navegador
-  tituloAba: "Para Alex ❤️ | Feliz Aniversário",
+  tituloAba: "Para [nome] ❤️ | Feliz Aniversário",
 
   // ---------- Tela do cadeado ----------
   cadeado: {
     senha: "0101",          // só números. Pode ter 4, 6 ou 8 dígitos (ex.: "01012024")
-    titulo: "Só para você, Alex",
+    titulo: "Só para você, [nome]",
     instrucao: "Digite o dia e o mês em que nos conhecemos",
     dica: "Dica: DD MM",
     acerto: "Era essa mesma! 💞",
@@ -35,17 +35,17 @@ window.CONTEUDO = {
   envelope: {
     toque: "Toque para abrir",
     legendaUrso: "Um presente feito com todo meu amor! 🧸❤️",
-    dica: "Uma cartinha feita especialmente para você, Alex. ❤️"
+    dica: "Uma cartinha feita especialmente para você, [nome]. ❤️"
   },
 
   // ---------- A carta ----------
   carta: {
-    de: "De Sam • Para Alex ❤️",
+    de: "De [remetente] • Para [nome] ❤️",
     assunto: "COM TODO O MEU AMOR",
     selo: ["♥", "2026", "BR"],               // as 3 linhas do selo de correio
-    titulo: "Feliz Aniversário, Alex! ✨",
+    titulo: "Feliz Aniversário, [nome]! ✨",
     // Cada linha nova vira um novo parágrafo. A última linha antes da assinatura é o fecho.
-    texto: `Alex, minha estrela,
+    texto: `[nome], minha estrela,
 
 Hoje é um daqueles dias em que o coração transborda gratidão. É o dia em que o mundo ganhou a pessoa mais doce, incrível e luminosa que eu já conheci. ❤️
 
@@ -58,7 +58,7 @@ Obrigado por ser essa pessoa tão linda por dentro e por fora, por me inspirar e
 Feliz aniversário, minha estrela! Que este novo ciclo venha repleto de bênçãos e momentos inesquecíveis.
 
 Com todo o amor que existe em mim,`,
-    assinatura: "Sam ❤️",
+    assinatura: "[remetente] ❤️",
     dicaAberta: "Leia com carinho e revele a mensagem secreta. ❤️"
   },
 
@@ -67,17 +67,17 @@ Com todo o amor que existe em mim,`,
     inicio: [2024, 1, 1, 12, 0],           // [ano, mês (1 a 12), dia, hora, minuto]
     titulo: "Nosso tempo juntos 💞",
     descricao: "Desde 01/01/2024 às 12:00, quando nossos caminhos se cruzaram.",
-    total: "Isso dá {{dias}} dias de nós ❤️"   // {dias} vira o número automaticamente
+    total: "Isso dá {dias} dias de nós ❤️"   // {dias} vira o número automaticamente
   },
 
   // ---------- Mensagem secreta (aparece ao passar o dedo) ----------
   segredo: {
-    texto: "Você é a minha escolha diária, o meu porto seguro e o maior presente que a vida me deu. Te amo infinitamente, Alex! ❤️✨"
+    texto: "Você é a minha escolha diária, o meu porto seguro e o maior presente que a vida me deu. Te amo infinitamente, [nome]! ❤️✨"
   },
 
   // ---------- Bolo ----------
   bolo: {
-    titulo: "Faça um pedido, Alex ✨",
+    titulo: "Faça um pedido, [nome] ✨",
     instrucao: "Feche os olhos, escolha um desejo e sopre em direção ao microfone ou use o botão.",
     placaMeio: "Feliz aniversário",     // escrito na camada do meio (texto curto)
     placaBaixo: "Mais um ano de luz ✨",     // escrito na camada de baixo (texto curto)
@@ -127,14 +127,14 @@ Com todo o amor que existe em mim,`,
   rodape: {
     titulo: "Uma última coisa, minha estrela… 💌",
     paragrafo1: "Não importa quantos aniversários ainda virão: eu espero estar sempre por perto para celebrar cada um deles ao seu lado. Você merece o mundo e todo o carinho que existe nele.",
-    paragrafo2: "Feliz vida, Alex. Eu te amo demais! ❤️",
+    paragrafo2: "Feliz vida, [nome]. Eu te amo demais! ❤️",
     psRotulo: "P.S.",
     ps: "Guarde esta página: sempre que sentir saudade, é só voltar aqui. 💌",
     botaoComemorar: "Celebrar seu dia 🎉",
     botaoFechar: "Fechar a carta 💌",
     // Cada toque em "Comemorar" mostra a próxima frase (e volta ao começo no fim)
     mensagensComemorar: [
-      "Parabéns, Alex! 🎉",
+      "Parabéns, [nome]! 🎉",
       "Que seja o seu melhor ano! ✨",
       "Você merece o mundo todo! 💖",
       "Eu te amo demais, minha estrela! ❤️"
@@ -144,7 +144,7 @@ Com todo o amor que existe em mim,`,
   // ---------- Tela final (depois de apagar a vela) ----------
   final: {
     titulo: "Mais um ano de conquistas e de luz!",
-    texto: "Que a vida continue te presenteando com amor, sorrisos e momentos inesquecíveis. Feliz aniversário, Alex! ✨",
+    texto: "Que a vida continue te presenteando com amor, sorrisos e momentos inesquecíveis. Feliz aniversário, [nome]! ✨",
     botao: "Reviver esse momento 💌"
   },
 

@@ -2,20 +2,34 @@
 
 > Um presente digital em **HTML, CSS e JavaScript puros** — sem framework, sem build, sem servidor. Uma pequena história interativa: cadeado, presente, envelope com selo de cera, carta que se escreve sozinha, bolo com vela que se apaga **soprando no microfone**, balões, varais de fotos e uma tela final.
 
-**🔗 Demonstração:** _(adicione aqui o link depois de publicar — veja [docs/PUBLICACAO.md](docs/PUBLICACAO.md))_
+**🔗 Demonstração:** [https://dreamy-horse-bb3722.netlify.app](https://dreamy-horse-bb3722.netlify.app)
 
-<!-- Capturas de tela: adicione imagens em docs/capturas/ (veja o LEIA-ME dessa pasta) e troque este comentário, por exemplo:
+## 📸 Capturas de tela
+
 <p>
-  <img src="docs/capturas/01-cadeado.png" width="200" alt="Cadeado numérico">
-  <img src="docs/capturas/03-envelope.png" width="200" alt="Envelope com selo de cera e ursinho">
-  <img src="docs/capturas/04-carta.png" width="200" alt="Carta aberta">
+  <img src="docs/capturas/01-cadeado.png" width="200" alt="Cadeado numérico com a senha de exemplo 0101">
+  <img src="docs/capturas/02-carta.png" width="200" alt="Carta aberta sendo digitada letra por letra">
+  <img src="docs/capturas/03-bolo.png" width="200" alt="Bolo de aniversário com a vela acesa">
 </p>
--->
 
-> ℹ️ Este repositório contém a **versão genérica e fictícia** (personagens "Alex" e "Sam"). Nenhum dado pessoal real, foto ou música de terceiros está incluído.
+Capturas da versão genérica em um celular Android (senha de exemplo `0101`). As imagens estão em `docs/capturas/`.
+
+> ℹ️ Este repositório contém a **versão genérica e fictícia** (com os marcadores `[nome]`, `[remetente]` e `[idade]` no lugar de nomes). Nenhum dado pessoal real, foto ou música de terceiros está incluído.
+
+## 🎬 Demonstração em vídeo
+
+![Demonstração da página de aniversário: cadeado com senha, presente 3D, carta, contador, balões, bolo e tela final](docs/demo-pagina-aniversario.gif)
+
+Assista à demonstração completa (37 s, 1280×720): [demo-pagina-aniversario.mp4](docs/demo-pagina-aniversario.mp4)
+
+O vídeo mostra a versão genérica com a senha de exemplo `0101`: cadeado, presente 3D, envelope com a carta, contador ao vivo, dois balões estourados, a vela apagada pelo botão e a tela final.
+
+Também há um corte vertical de 40 s para o TikTok, com introdução e narração, em [`docs/demo-tiktok-pagina-aniversario-final.mp4`](docs/demo-tiktok-pagina-aniversario-final.mp4).
 
 ## Sumário
 
+- [Demonstração em vídeo](#-demonstração-em-vídeo)
+- [Capturas de tela](#-capturas-de-tela)
 - [Por que este projeto](#-por-que-este-projeto)
 - [Destaques técnicos](#-destaques-técnicos)
 - [Funcionalidades](#-funcionalidades)
@@ -23,6 +37,7 @@
 - [Personalização sem mexer no código](#-personalização-sem-mexer-no-código)
 - [Arquitetura](#-arquitetura)
 - [Qualidade e verificação](#-qualidade-e-verificação)
+- [Desempenho](#-desempenho)
 - [Acessibilidade](#-acessibilidade)
 - [Decisões e aprendizados](#-decisões-e-aprendizados)
 - [Limitações conhecidas](#-limitações-conhecidas)
@@ -70,7 +85,7 @@ Também: efeitos sonoros e vibração no celular, pétalas caindo e respeito a q
 Requisitos: um navegador atual. Opcional: Node.js 18+ (para a verificação) e Python 3 (servidor local).
 
 ```bash
-git clone https://github.com/SEU-USUARIO/pagina-aniversario-interativa.git
+git clone https://github.com/MatheusHenrique09/pagina-aniversario-interativa.git
 cd pagina-aniversario-interativa
 
 # Opção 1: abra o index.html (duplo clique)
@@ -88,7 +103,7 @@ Quase tudo está em **`conteudo.js`**: textos, senha, data do contador, motivos 
 
 ```js
 window.CONTEUDO = {
-  cadeado:  { senha: "0101", titulo: "Só para você, Alex" },
+  cadeado:  { senha: "0101", titulo: "Só para você, [nome]" },
   contador: { inicio: [2024, 1, 1, 12, 0] },          // [ano, mês, dia, hora, minuto]
   baloes:   { motivos: ["Seu sorriso ilumina...", "..."] },
   fotos:    { varal1: [{ imagem: "assets/fotos/foto-01.jpg", legenda: "…", verso: "…" }] }
@@ -96,6 +111,21 @@ window.CONTEUDO = {
 ```
 
 Campo vazio = usa o texto original. Guia completo: **[docs/PERSONALIZACAO.md](docs/PERSONALIZACAO.md)**.
+
+### 🎵 As músicas de exemplo
+
+Os arquivos `assets/audio/musica-1.mp3` (175 KB, 22 s) e `musica-2.mp3` (207 KB, 26 s) são **faixas de exemplo sintetizadas, sem direito autoral** — decisão: **mantê-los no repositório**. Eles já são usados pela página: o `<audio>` do `index.html` tem `src="assets/audio/musica-1.mp3"` e `data-alt-src="assets/audio/musica-2.mp3"`, e só carregam após o toque no presente (`preload="none"`), então não pesam no carregamento inicial.
+
+Para deixar a configuração explícita (em vez de depender só do padrão do HTML), aponte as faixas no `conteudo.js`:
+
+```js
+musicas: [
+  { nome: "Caixinha de música", arquivo: "assets/audio/musica-1.mp3" },
+  { nome: "Valsa ao piano",    arquivo: "assets/audio/musica-2.mp3" }
+]
+```
+
+Com os campos `arquivo` vazios (`""`), o `aplicar-conteudo.js` mantém os padrões do HTML — o comportamento é o mesmo, só fica menos explícito. Para usar suas próprias músicas, troque os arquivos mantendo os mesmos nomes, ou ajuste os caminhos acima. Nunca suba MP3s com direito autoral (por exemplo, músicas comerciais) neste repositório.
 
 ## 🏗️ Arquitetura
 
@@ -149,7 +179,41 @@ Checa a sintaxe de todos os JavaScripts, se os arquivos referenciados existem, i
 
 Roteiro de testes manuais: seção final de [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
-> **Ainda não há** testes automatizados de interface nem medição de desempenho publicada (veja [Roadmap](#-roadmap)).
+> **Ainda não há** testes automatizados de interface (veja [Roadmap](#-roadmap)). A medição de desempenho está em [Desempenho](#-desempenho).
+
+## 📊 Desempenho
+
+> **Como foi medido (11/12/2026):** o Lighthouse oficial não rodou neste ambiente — o Chrome disponível aqui não tem acesso à rede (o `chrome-launcher` aguarda uma porta de depuração que o sandbox rejeita) e a API do PageSpeed Insights devolveu `429 Quota exceeded` sem chave. Os números abaixo são uma **auditoria manual medida no deploy ao vivo** ([dreamy-horse-bb3722.netlify.app](https://dreamy-horse-bb3722.netlify.app)), não scores do Lighthouse. Para os scores oficiais, rode localmente: `npx lighthouse https://dreamy-horse-bb3722.netlify.app/ --view`.
+
+**Peso da página (transferência, sem gzip):**
+
+| Arquivo | Tamanho |
+|---|---|
+| `index.html` | 35 KB |
+| `css/style.css` | 51 KB |
+| `js/script.js` | 39 KB |
+| `js/aplicar-conteudo.js` | 6 KB |
+| `js/vendor/confetti.browser.js` (cópia local) | 17 KB |
+| `conteudo.js` | 8 KB |
+| 8 ilustrações SVG (`assets/fotos/`) | 26 KB no total |
+| 2 músicas (`assets/audio/`, só carregam ao tocar) | 382 KB no total |
+| CSS do Google Fonts | 8 KB (+ arquivos de fonte) |
+
+**Total inicial: ~190 KB** (sem as músicas, que têm `preload="none"` e só carregam quando a música começa, após o toque no presente). Com gzip o Netlify entrega `index.html` com 9 KB e `style.css` com 12 KB.
+
+**O que ajuda o desempenho:**
+
+- Hospedagem em HTTPS com HSTS (`Strict-Transport-Security`) e gzip ativos no Netlify.
+- Sem dependências de CDN em tempo de execução: confete é cópia local; só as fontes vêm do Google Fonts.
+- Música e efeitos de áudio só começam após interação do usuário.
+- Imagens são SVG (ilustrações), não fotos — o maior arquivo de imagem tem 7,5 KB.
+
+**O que ainda pode melhorar:**
+
+- As fontes do Google Fonts são o único recurso externo; hospedá-las localmente eliminaria essa dependência (já está no roadmap).
+- As fotos de exemplo não usam `loading="lazy"` (são SVG minúsculos, impacto baixo).
+
+**Acessibilidade e SEO (checagem estática dos arquivos):** `lang="pt-BR"`, `meta description` e `viewport` presentes; 8 imagens com `alt` (nenhum vazio); 27 `aria-label`, 6 regiões `aria-live`, `role="dialog"`/`"status"`/`"timer"`; `prefers-reduced-motion` e `inert` em uso. Falta teste com leitor de tela real e revisão formal de contraste.
 
 ## ♿ Acessibilidade
 
@@ -176,7 +240,7 @@ Problemas reais encontrados no caminho e como foram resolvidos:
 | Palavras coladas na tela final | Espaço dentro de `inline-block` é ignorado | Espaço como nó de texto entre os elementos |
 | Fotos preguiçosas escondidas por engano | `complete` é verdadeiro e `naturalWidth` zero em imagens `lazy` ainda não carregadas | Marcar como ausente só no evento `error` |
 
-Outras escolhas: música só começa no toque do presente (exigência de autoplay); confete carregado de **cópia local** (sem CDN); efeitos sonoros **sintetizados** para não depender de arquivos.
+Outras escolhas: música só começa no toque do presente (exigência de autoplay); confete carregado de **cópia local** (sem CDN); efeitos sonoros **sintetizados** para não depender de arquivos. As faixas de exemplo (`assets/audio/`) são mantidas e ligadas no `conteudo.js` — veja [Personalização](#-personalização-sem-mexer-no-código).
 
 ## ⚠️ Limitações conhecidas
 
@@ -191,8 +255,8 @@ Outras escolhas: música só começa no toque do presente (exigência de autopla
 ## 🗺️ Roadmap
 
 - [ ] Consolidar o CSS (um bloco por componente) e dividir o `script.js` em módulos ES
-- [ ] Medir com Lighthouse e publicar os resultados aqui
-- [ ] Capturas de tela e demonstração em vídeo no README
+- [x] Medir com Lighthouse e publicar os resultados aqui — auditoria manual publicada em [Desempenho](#-desempenho) (11/12/2026); scores oficiais do Lighthouse ainda pendentes, porque o Chrome deste ambiente não tem rede: rode `npx lighthouse https://dreamy-horse-bb3722.netlify.app/ --view` em um computador com Chrome
+- [x] Capturas de tela e demonstração em vídeo no README — 3 capturas em `docs/capturas/`, vídeo de 37 s e corte vertical de 40 s para o TikTok
 - [ ] Editor com pré-visualização ao vivo e geração do link da página
 - [ ] Modelos adicionais (namoro, Dia das Mães, amizade) como temas
 - [ ] Testes de interface (Playwright)
@@ -222,4 +286,4 @@ Código sob licença **MIT** ([LICENSE](LICENSE)). Bibliotecas e fontes de terce
 **Matheus Henrique de Oliveira Mendes**
 Tecnólogo em Análise e Desenvolvimento de Sistemas.
 
-<!-- Adicione aqui seus links: GitHub, LinkedIn, e-mail. -->
+[GitHub](https://github.com/MatheusHenrique09) · [LinkedIn](https://www.linkedin.com/in/matheus-mendes-9a10b0290) · [matheushdom@gmail.com](mailto:matheushdom@gmail.com)

@@ -395,7 +395,7 @@
 
     hint.textContent = isOpen
       ? window.__t("carta.dicaAberta", "Leia com carinho e revele a mensagem secreta. ❤️")
-      : window.__t("envelope.dica", "Uma cartinha feita especialmente para você, Alex. ❤️");
+      : window.__t("envelope.dica", "Uma cartinha feita especialmente para você, [nome]. ❤️");
 
     if (isOpen) {
       letter.scrollTop = 0;
@@ -412,7 +412,7 @@
   }
 
   function buildSecretMessage() {
-    const message = window.__t("segredo.texto", "Você é a minha escolha diária, o meu porto seguro e o maior presente que a vida me deu. Te amo infinitamente, Alex! ❤️✨");
+    const message = window.__t("segredo.texto", "Você é a minha escolha diária, o meu porto seguro e o maior presente que a vida me deu. Te amo infinitamente, [nome]! ❤️✨");
 
     const fragment = document.createDocumentFragment();
 
@@ -814,7 +814,7 @@
 
   const celebrateMsg = $("celebrateMsg");
   const celebrateMessages = window.__t("rodape.mensagensComemorar", [
-    "Parabéns, Alex! 🎉",
+    "Parabéns, [nome]! 🎉",
     "Que seja o seu melhor ano! ✨",
     "Você merece o mundo todo! 💖",
     "Eu te amo demais, minha estrela! ❤️"
