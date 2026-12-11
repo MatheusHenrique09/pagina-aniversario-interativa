@@ -1,0 +1,13 @@
+{
+  "name": "pagina-aniversario-interativa",
+  "version": "1.0.0",
+  "description": "Página de aniversário interativa em HTML, CSS e JavaScript puros",
+  "private": true,
+  "license": "MIT",
+  "author": "Matheus Henrique de Oliveira Mendes",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "verificar": "node scripts/verificar.mjs",
+    "servir": "python3 -m http.server 8000"
+  }
+}

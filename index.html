@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!--
+  Página de aniversário — estrutura (HTML).
+  Textos, senha, datas, fotos e músicas ficam em conteudo.js (não precisa editar este arquivo).
+  Visual: css/style.css · Comportamento: js/script.js · Documentação: README.md e docs/
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080507">
+<meta name="description" content="Um presente digital interativo feito com carinho. Feliz aniversário, Alex!">
+<title>Para Alex ❤️ | Feliz Aniversário</title>
+
+<!-- Fontes Elegantes e Românticas -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+
+<!-- Bibliotecas Externas -->
+<script src="js/vendor/confetti.browser.js" defer></script>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<!-- CAIXA DE PRESENTE 3D NA ABERTURA -->
+<!-- CADEADO DE ENTRADA -->
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-icon" id="lockIcon" aria-hidden="true">🔒</div>
+    <h1 id="lockTitle">Só para você, Alex</h1>
+    <p>Digite o dia e o mês em que nos conhecemos</p>
+    <div class="lock-dots" id="lockDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="lock-msg" id="lockMsg" role="status" aria-live="polite">Dica: DD MM</div>
+    <div class="lock-pad" id="lockPad"><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><span></span><button type="button" data-key="0">0</button><button type="button" data-key="back" aria-label="Apagar">⌫</button></div>
+  </div>
+</div>
+
+<div class="gift-screen" id="giftScreen">
+  <div class="gift-box-wrapper" id="giftBoxWrapper" role="button" tabindex="0" aria-label="Abrir o presente">
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid">
+        <div class="gift-ribbon-vertical"></div>
+        <div class="gift-bow"></div>
+      </div>
+      <div class="gift-ribbon-vertical"></div>
+    </div>
+  </div>
+  <p class="gift-text"><span class="gold-text">Toque no presente para abrir!</span> 🎁✨</p>
+</div>
+
+<!-- PLAYER DE MÚSICA FIXO -->
+<div class="music-bar">
+  <button class="music-button" id="musicButton" type="button" aria-label="Tocar música" aria-pressed="false">
+    <span class="disc" id="disc" aria-hidden="true">♪</span>
+    <span class="music-label" id="musicLabel">▶ Tocar música</span>
+  </button>
+  <button class="track-button" id="trackButton" type="button" aria-label="Trocar música (1 de 2: Caixinha de música)">♫ 1/2</button>
+</div>
+
+<!-- Músicas: troque os arquivos em assets/audio (mesmo nome) ou indique outros no conteudo.js -->
+<audio id="music" data-alt-src="assets/audio/musica-2.mp3" src="assets/audio/musica-1.mp3" loop preload="none"></audio>
+
+<div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+<!-- MODAL CINEMATOGRÁFICO DE COMEMORAÇÃO -->
+<div class="cinematic-overlay" id="cinematicOverlay" role="dialog" aria-modal="true" aria-labelledby="cinematicTitle" aria-hidden="true">
+  <div class="finale-hearts" id="finaleHearts" aria-hidden="true"></div>
+  <svg class="finale-sunflowers" viewBox="0 0 400 190" aria-hidden="true">
+    <g stroke="#4f8a3a" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M92 190 Q96 130 90 94"/><path d="M200 190 Q196 120 200 82"/><path d="M310 190 Q306 130 312 96"/>
+    </g>
+    <g fill="#5fa046">
+      <ellipse cx="112" cy="150" rx="16" ry="6" transform="rotate(-30 112 150)"/>
+      <ellipse cx="180" cy="150" rx="16" ry="6" transform="rotate(35 180 150)"/>
+      <ellipse cx="222" cy="140" rx="16" ry="6" transform="rotate(-35 222 140)"/>
+      <ellipse cx="290" cy="152" rx="16" ry="6" transform="rotate(30 290 152)"/>
+    </g>
+    <g transform="translate(90 70) scale(0.85)"><g class="sun-sway "><use href="#sunHead"/></g></g>
+    <g transform="translate(200 52) scale(1.15)"><g class="sun-sway sun-sway2"><use href="#sunHead"/></g></g>
+    <g transform="translate(312 74) scale(0.9)"><g class="sun-sway "><use href="#sunHead"/></g></g>
+  </svg>
+  <div class="cinematic-content">
+    <div class="cinematic-heart" aria-hidden="true">❤️</div>
+    <h2 id="cinematicTitle">Mais um ano de conquistas e de luz!</h2>
+    <p>Que a vida continue te presenteando com amor, sorrisos e momentos inesquecíveis. Feliz aniversário, Alex! ✨</p>
+    <button id="returnButton" type="button">Reviver esse momento 💌</button>
+  </div>
+</div>
+
+<!-- PALCO PRINCIPAL: ENVELOPE + URSINHO -->
+<main class="stage" id="stage">
+  <section class="envelope-section">
+    <button class="envelope" id="envelope" type="button" aria-label="Abrir a carta de aniversário" aria-expanded="false" aria-controls="letter">
+      <span class="flap" aria-hidden="true"></span>
+      <span class="seal" aria-hidden="true"><svg class="seal-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waxMain" cx="35%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#d23a58"/><stop offset=".45" stop-color="#a31c38"/><stop offset="1" stop-color="#5e0b1e"/>
+            </radialGradient>
+            <radialGradient id="waxIn" cx="40%" cy="35%" r="80%">
+              <stop offset="0" stop-color="#b3243f"/><stop offset="1" stop-color="#7a1128"/>
+            </radialGradient>
+            <linearGradient id="waxHeart" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5a0a1b"/><stop offset="1" stop-color="#8e1a35"/>
+            </linearGradient>
+            <filter id="waxSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter>
+            <g id="waxShape">
+              <path d="M50 8 C66 6 84 14 88 32 C93 48 90 62 78 74 C70 82 56 88 44 86 C26 84 10 74 9 54 C8 36 18 12 50 8Z"/>
+              <circle cx="82" cy="27" r="9"/><circle cx="14" cy="40" r="8"/>
+              <circle cx="77" cy="77" r="8"/><circle cx="23" cy="76" r="7"/>
+              <path d="M30 76 C27 90 31 97 36 97 C41 97 43 88 41 78Z"/>
+              <path d="M60 80 C58 89 60 94 63 94 C67 94 68 88 66 80Z"/>
+            </g>
+          </defs>
+          <!-- cera derretida: contorno + preenchimento -->
+          <use href="#waxShape" fill="#4a0716" stroke="#4a0716" stroke-width="3" stroke-linejoin="round"/>
+          <use href="#waxShape" fill="url(#waxMain)"/>
+          <!-- brilho da cera -->
+          <ellipse cx="32" cy="21" rx="14" ry="5.5" fill="#fff" opacity=".28" transform="rotate(-28 32 21)" filter="url(#waxSoft)"/>
+          <ellipse cx="36" cy="90" rx="2" ry="3.4" fill="#fff" opacity=".3"/>
+          <!-- moldura em relevo -->
+          <circle cx="50" cy="47" r="30" fill="#5a0a1b"/>
+          <circle cx="50.8" cy="48" r="28" fill="url(#waxIn)"/>
+          <circle cx="50" cy="47.5" r="23" fill="none" stroke="#e86a82" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1.4 2.4" stroke-linecap="round"/>
+          <!-- coração gravado -->
+          <path d="M50 62 C34 50 30 38 38 33 C44 29 49 33 50 37 C51 33 56 29 62 33 C70 38 66 50 50 62Z" fill="#f2879b" opacity=".45" transform="translate(.9 1)"/>
+          <path d="M50 62 C34 50 30 38 38 33 C44 29 49 33 50 37 C51 33 56 29 62 33 C70 38 66 50 50 62Z" fill="url(#waxHeart)" stroke="#4a0716" stroke-opacity=".6" stroke-width=".8"/>
+        </svg><small>Toque para abrir</small></span>
+    </button>
+
+    <!-- URSINHO DE PELÚCIA (POSICIONADO LOGO ABAIXO DO ENVELOPE) -->
+    <div class="bear-wrapper" id="bearWrapper">
+      <svg class="bear-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ursinho de pelúcia segurando um coração">
+        <defs>
+          <radialGradient id="furBody" cx="38%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#e0b588"/><stop offset=".55" stop-color="#bb8852"/><stop offset="1" stop-color="#8a5a34"/>
+          </radialGradient>
+          <radialGradient id="furDark" cx="40%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#c4915e"/><stop offset="1" stop-color="#7d4f2d"/>
+          </radialGradient>
+          <radialGradient id="muzzleG" cx="45%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#fbefdc"/><stop offset="1" stop-color="#e2c6a0"/>
+          </radialGradient>
+          <radialGradient id="earIn" cx="50%" cy="40%" r="70%">
+            <stop offset="0" stop-color="#d9a095"/><stop offset="1" stop-color="#a8665f"/>
+          </radialGradient>
+          <radialGradient id="bead" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#5a4a52"/><stop offset=".35" stop-color="#1d0f16"/><stop offset="1" stop-color="#07030a"/>
+          </radialGradient>
+          <radialGradient id="noseG" cx="40%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#6b4a40"/><stop offset="1" stop-color="#2a140f"/>
+          </radialGradient>
+          <radialGradient id="blush">
+            <stop offset="0" stop-color="#ff8fa8" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fa8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d8405f"/><stop offset=".5" stop-color="#a31f3b"/><stop offset="1" stop-color="#6b0f26"/>
+          </linearGradient>
+          <linearGradient id="bearHeartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#a51c30"/>
+          </linearGradient>
+          <pattern id="furTex" width="9" height="9" patternUnits="userSpaceOnUse">
+            <path d="M1 4 l2 -3 M5 8 l2 -3 M7 3 l2 -2" stroke="#fff4e0" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round" fill="none"/>
+            <path d="M4 1 l2 3 M0 8 l2 -2" stroke="#4a2810" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round" fill="none"/>
+          </pattern>
+          <filter id="fuzz" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="sunCenter" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#7a4a1c"/><stop offset=".6" stop-color="#4a2810"/><stop offset="1" stop-color="#2a1608"/></radialGradient>
+          <g id="sunHead">
+            <g fill="#f0a500" stroke="#c98200" stroke-width=".4"><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(0)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(30)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(60)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(90)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(120)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(150)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(180)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(210)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(240)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(270)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(300)"/><ellipse cx="0" cy="-17" rx="5.4" ry="11.5" transform="rotate(330)"/></g>
+            <g fill="#ffcf2e"><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(15)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(45)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(75)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(105)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(135)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(165)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(195)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(225)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(255)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(285)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(315)"/><ellipse cx="0" cy="-15" rx="5" ry="10" transform="rotate(345)"/></g>
+            <circle r="10" fill="url(#sunCenter)" stroke="#3a2008" stroke-width="1"/>
+            <g fill="#9a6a2c" opacity=".85"><circle cx="-1.11" cy="1.01" r=".75"/><circle cx="0.19" cy="-2.11" r=".75"/><circle cx="1.58" cy="2.06" r=".75"/><circle cx="-2.95" cy="-0.52" r=".75"/><circle cx="2.83" cy="-1.80" r=".75"/><circle cx="-0.95" cy="3.55" r=".75"/><circle cx="-1.83" cy="-3.52" r=".75"/><circle cx="3.99" cy="1.46" r=".75"/><circle cx="-4.16" cy="1.72" r=".75"/><circle cx="2.01" cy="-4.30" r=".75"/><circle cx="1.49" cy="4.75" r=".75"/><circle cx="-4.50" cy="-2.61" r=".75"/><circle cx="5.28" cy="-1.16" r=".75"/><circle cx="-3.23" cy="4.59" r=".75"/><circle cx="-0.75" cy="-5.76" r=".75"/><circle cx="4.59" cy="3.87" r=".75"/><circle cx="-6.18" cy="0.26" r=".75"/><circle cx="4.51" cy="-4.49" r=".75"/><circle cx="-0.30" cy="6.53" r=".75"/><circle cx="-4.30" cy="-5.15" r=".75"/><circle cx="6.81" cy="0.92" r=".75"/><circle cx="-5.77" cy="4.02" r=".75"/><circle cx="1.58" cy="-7.02" r=".75"/><circle cx="3.65" cy="6.38" r=".75"/><circle cx="-7.15" cy="-2.28" r=".75"/><circle cx="6.94" cy="-3.21" r=".75"/><circle cx="-3.01" cy="7.19" r=".75"/><circle cx="-2.69" cy="-7.47" r=".75"/><circle cx="7.15" cy="3.76" r=".75"/><circle cx="-7.94" cy="2.09" r=".75"/><circle cx="4.52" cy="-7.03" r=".75"/><circle cx="1.44" cy="8.36" r=".75"/><circle cx="-6.81" cy="-5.28" r=".75"/><circle cx="8.72" cy="-0.72" r=".75"/><circle cx="-6.03" cy="6.51" r=".75"/><circle cx="0.04" cy="-9.00" r=".75"/><circle cx="6.13" cy="6.76" r=".75"/><circle cx="-9.21" cy="-0.85" r=".75"/><circle cx="7.46" cy="-5.66" r=".75"/><circle cx="-1.70" cy="9.33" r=".75"/><circle cx="-5.12" cy="-8.13" r=".75"/><circle cx="9.38" cy="2.57" r=".75"/><circle cx="-8.75" cy="4.49" r=".75"/><circle cx="3.46" cy="-9.33" r=".75"/><circle cx="3.80" cy="9.32" r=".75"/></g>
+          </g>
+          <ellipse id="sHead" cx="100" cy="85" rx="53" ry="49"/>
+          <ellipse id="sBody" cx="100" cy="150" rx="56" ry="48"/>
+          <circle id="sEarL" cx="52" cy="47" r="27"/>
+          <circle id="sEarR" cx="148" cy="47" r="27"/>
+          <ellipse id="sFootL" cx="52" cy="184" rx="28" ry="19"/>
+          <ellipse id="sFootR" cx="148" cy="184" rx="28" ry="19"/>
+        </defs>
+
+        <!-- Sombra no chão -->
+        <ellipse cx="100" cy="207" rx="70" ry="9" fill="#000" opacity=".35" filter="url(#soft)"/>
+
+        <!-- Pés -->
+        <g filter="url(#fuzz)">
+          <use href="#sFootL" fill="url(#furDark)"/><use href="#sFootL" fill="url(#furTex)"/>
+          <use href="#sFootR" fill="url(#furDark)"/><use href="#sFootR" fill="url(#furTex)"/>
+        </g>
+        <ellipse cx="52" cy="187" rx="15" ry="10" fill="url(#muzzleG)"/>
+        <ellipse cx="52" cy="187" rx="12" ry="7.5" fill="none" stroke="#b88f68" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <ellipse cx="148" cy="187" rx="15" ry="10" fill="url(#muzzleG)"/>
+        <ellipse cx="148" cy="187" rx="12" ry="7.5" fill="none" stroke="#b88f68" stroke-width="1" stroke-dasharray="2.5 2"/>
+
+        <!-- Orelhas -->
+        <g filter="url(#fuzz)">
+          <use href="#sEarL" fill="url(#furBody)"/><use href="#sEarL" fill="url(#furTex)"/>
+          <use href="#sEarR" fill="url(#furBody)"/><use href="#sEarR" fill="url(#furTex)"/>
+        </g>
+        <circle cx="54" cy="50" r="15" fill="url(#earIn)"/>
+        <circle cx="146" cy="50" r="15" fill="url(#earIn)"/>
+        <circle cx="54" cy="50" r="12.5" fill="none" stroke="#7a463f" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <circle cx="146" cy="50" r="12.5" fill="none" stroke="#7a463f" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2.5 2"/>
+
+        <!-- Corpo -->
+        <g filter="url(#fuzz)">
+          <use href="#sBody" fill="url(#furBody)"/><use href="#sBody" fill="url(#furTex)"/>
+        </g>
+        <ellipse cx="100" cy="160" rx="34" ry="30" fill="url(#muzzleG)" opacity=".85"/>
+        <ellipse cx="100" cy="160" rx="31" ry="27" fill="none" stroke="#b88f68" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <ellipse cx="100" cy="138" rx="42" ry="10" fill="#3a1f0e" opacity=".3" filter="url(#soft)"/>
+
+        <!-- Braço esquerdo -->
+        <g filter="url(#fuzz)">
+          <path d="M50 136 Q50 166 84 164" stroke="url(#furBody)" stroke-width="24" stroke-linecap="round" fill="none"/>
+          <path d="M50 136 Q50 166 84 164" stroke="url(#furTex)" stroke-width="24" stroke-linecap="round" fill="none"/>
+        </g>
+        <circle cx="84" cy="164" r="8" fill="url(#muzzleG)"/>
+        <circle cx="84" cy="164" r="6" fill="none" stroke="#b88f68" stroke-width="1" stroke-dasharray="2 1.8"/>
+        <!-- Girassol na mão esquerda -->
+        <path d="M36 126 Q38 156 82 165" stroke="#4f8a3a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <ellipse cx="50" cy="148" rx="8" ry="3.6" fill="#5fa046" transform="rotate(-35 50 148)"/>
+        <g transform="translate(34 112) scale(.62)"><g class="sun-sway"><use href="#sunHead"/></g></g>
+
+        <!-- Coração (segurado pelas patinhas) -->
+        <g transform="translate(100,168) scale(0.5)">
+          <g class="pulsing-heart">
+            <path d="M 0,-12 C -12,-26 -32,-8 0,16 C 32,-8 12,-26 0,-12 Z" fill="url(#bearHeartGradient)" stroke="#6b0f26" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- Braço direito (acena) -->
+        <g class="arm-right">
+          <g filter="url(#fuzz)">
+            <path d="M150 136 Q150 166 116 164" stroke="url(#furBody)" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <path d="M150 136 Q150 166 116 164" stroke="url(#furTex)" stroke-width="24" stroke-linecap="round" fill="none"/>
+          </g>
+          <circle cx="116" cy="164" r="8" fill="url(#muzzleG)"/>
+          <circle cx="116" cy="164" r="6" fill="none" stroke="#b88f68" stroke-width="1" stroke-dasharray="2 1.8"/>
+        </g>
+        <!-- Girassol na mão direita -->
+        <path d="M166 134 Q164 158 118 165" stroke="#4f8a3a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <ellipse cx="150" cy="154" rx="8" ry="3.6" fill="#5fa046" transform="rotate(30 150 154)"/>
+        <g transform="translate(168 122) scale(.52)"><g class="sun-sway sun-sway2"><use href="#sunHead"/></g></g>
+
+        <!-- Cabeça -->
+        <g filter="url(#fuzz)">
+          <use href="#sHead" fill="url(#furBody)"/><use href="#sHead" fill="url(#furTex)"/>
+        </g>
+        <path d="M100 38 L100 72" stroke="#7a4b2a" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="3 2.5" fill="none"/>
+        <ellipse cx="82" cy="56" rx="24" ry="11" fill="#fff" opacity=".13" filter="url(#soft)"/>
+
+        <!-- Focinho -->
+        <ellipse cx="100" cy="99" rx="24" ry="18" fill="url(#muzzleG)"/>
+        <ellipse cx="100" cy="99" rx="24" ry="18" fill="url(#furTex)" opacity=".6"/>
+        <path d="M91 89 Q100 83 109 89 Q108 97 100 100 Q92 97 91 89Z" fill="url(#noseG)"/>
+        <ellipse cx="95.5" cy="88.5" rx="3.2" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-18 95.5 88.5)"/>
+        <path d="M100 100 L100 105 M100 105 Q95 112 88 108 M100 105 Q105 112 112 108" stroke="#3b1d14" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+        <!-- Olhos de botão -->
+        <g class="bear-eyes">
+          <circle cx="79" cy="76" r="9.5" fill="#6a4226" opacity=".4"/>
+          <circle cx="79" cy="76" r="6.5" fill="url(#bead)"/>
+          <circle cx="76.8" cy="73.6" r="2.2" fill="#fff" opacity=".95"/>
+          <circle cx="81.5" cy="78.5" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="121" cy="76" r="9.5" fill="#6a4226" opacity=".4"/>
+          <circle cx="121" cy="76" r="6.5" fill="url(#bead)"/>
+          <circle cx="118.8" cy="73.6" r="2.2" fill="#fff" opacity=".95"/>
+          <circle cx="123.5" cy="78.5" r="1" fill="#fff" opacity=".5"/>
+        </g>
+
+        <!-- Bochechas -->
+        <ellipse cx="64" cy="94" rx="13" ry="8" fill="url(#blush)"/>
+        <ellipse cx="136" cy="94" rx="13" ry="8" fill="url(#blush)"/>
+
+        <!-- Laço de cetim -->
+        <path d="M100 138 C80 120 60 130 65 145 C70 157 90 149 100 141 Z" fill="url(#satin)"/>
+        <path d="M100 138 C120 120 140 130 135 145 C130 157 110 149 100 141 Z" fill="url(#satin)"/>
+        <path d="M92 136 C80 128 70 132 70 140" stroke="#ff9db0" stroke-opacity=".5" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M108 136 C120 128 130 132 130 140" stroke="#ff9db0" stroke-opacity=".5" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M96 143 L88 162 L96 158 L100 164 L102 144 Z" fill="url(#satin)"/>
+        <path d="M104 143 L112 162 L104 158 L100 164 L98 144 Z" fill="url(#satin)" opacity=".9"/>
+        <ellipse cx="100" cy="140" rx="7" ry="6.5" fill="url(#satin)"/>
+        <ellipse cx="98" cy="138" rx="3" ry="2" fill="#ff9db0" opacity=".5"/>
+      </svg>
+      <span class="bear-caption">Um presente feito com todo meu amor! 🧸❤️</span>
+    </div>
+
+    <!-- PAPEL DA CARTA -->
+    <article class="letter" id="letter" aria-hidden="true" inert>
+      <header class="stamp-header">
+        <div>
+          <div class="date">De Sam • Para Alex ❤️</div>
+          <div style="font-family:Cinzel,serif;font-weight:700;font-size:.82rem;color:var(--wine);margin-top:5px">
+            COM TODO O MEU AMOR
+          </div>
+        </div>
+        <div class="stamp" aria-label="Selo comemorativo">♥<br>2026<br>BR</div>
+      </header>
+
+      <h1>Feliz Aniversário, Alex! ✨</h1>
+
+      <div class="letter-content" id="letterContent">Alex, minha estrela,
+
+Hoje é um daqueles dias em que o coração transborda gratidão. É o dia em que o mundo ganhou a pessoa mais doce, incrível e luminosa que eu já conheci. ❤️
+
+Olhar para você é ter a certeza diária de que a vida fica muito mais bonita quando compartilhada com quem amamos de verdade. Você tem o dom de transformar a rotina em abrigo e qualquer lugar comum no meu cantinho favorito do mundo.
+
+Quero que você nunca se esqueça do quanto é especial, inteligente e infinitamente amada. Que a vida te presenteie com sorrisos sinceros, sonhos realizados, muita saúde, paz no coração e alegrias abundantes neste novo ano que se inicia.
+
+Obrigado por ser essa pessoa tão linda por dentro e por fora, por me inspirar e por tornar cada dia meu mais leve e feliz. Se eu pudesse te dar um único presente hoje, seria a chance de se enxergar através dos meus olhos: só assim você entenderia a imensidão do seu brilho.
+
+Feliz aniversário, minha estrela! Que este novo ciclo venha repleto de bênçãos e momentos inesquecíveis.
+
+Com todo o amor que existe em mim,</div>
+      <div class="signature" id="signature">Sam ❤️</div>
+
+      <!-- TEMPO JUNTOS -->
+      <section class="together" aria-label="Contador do tempo que nos conhecemos">
+        <h2 class="section-title">Nosso tempo juntos 💞</h2>
+        <p class="together-sub">Desde 01/01/2024 às 12:00, quando nossos caminhos se cruzaram.</p>
+        <div class="together-grid" role="timer" aria-live="off">
+          <div class="tg"><b id="tgMonths">0</b><span>meses</span></div>
+          <div class="tg"><b id="tgDays">0</b><span>dias</span></div>
+          <div class="tg"><b id="tgHours">00</b><span>horas</span></div>
+          <div class="tg"><b id="tgMinutes">00</b><span>min</span></div>
+          <div class="tg"><b id="tgSeconds">00</b><span>seg</span></div>
+        </div>
+        <p class="together-total" id="tgTotal"></p>
+      </section>
+
+      <!-- MENSAGEM SECRETA -->
+      <section class="secret-box" id="secretBox" aria-label="Mensagem secreta. Passe o dedo ou mova o cursor para revelar.">
+        <div class="secret-text" id="secretText"></div>
+      </section>
+      <button class="reveal-all" id="revealAll" type="button" hidden>Revelar tudo ✨</button>
+
+      <!-- BOLO DE ANIVERSÁRIO 3D -->
+      <section class="cake-section">
+        <h2 class="section-title">Faça um pedido, Alex ✨</h2>
+        <p style="font-size:.82rem;text-align:center">Feche os olhos, escolha um desejo e sopre em direção ao microfone ou use o botão.</p>
+
+        <div class="cake-container">
+          <div class="cake" role="img" aria-label="Bolo de aniversário decorado com velinha acesa">
+            <div class="layer cake-top">
+              <div class="topping">
+                <span class="strawberry"></span>
+                <span class="strawberry"></span>
+              </div>
+              <div class="icing"></div>
+              <div class="icing-drips">
+                <span class="drip"></span>
+                <span class="drip"></span>
+                <span class="drip"></span>
+              </div>
+              <div class="candle"><div class="flame" id="flame"></div></div>
+            </div>
+
+            <div class="layer cake-middle">
+              <div class="icing" style="height: 10px; background: #ffcdd2;"></div>
+              <span class="cake-sign" aria-hidden="true">Feliz aniversário</span>
+            </div>
+
+            <div class="layer cake-bottom">
+              <div class="icing" style="height: 8px; background: #fce4ec;"></div>
+              <span class="cake-sign" aria-hidden="true">Mais um ano de luz ✨</span>
+            </div>
+          </div>
+          <div class="plate"></div>
+        </div>
+
+        <button class="primary-button" id="blowButton" type="button" style="margin-top: 22px;">Apagar a velinha 🕯️</button>
+        <button class="close-button" id="micButton" type="button" aria-pressed="false">Apagar soprando 🎤</button>
+
+        <div class="wish" id="wish" role="status" aria-live="polite">
+          <h3>Que seu desejo se realize! 💖</h3>
+          <p>Que nunca faltem amor, alegria e motivos para acreditar nos seus sonhos.</p>
+        </div>
+      </section>
+
+      <!-- BALÕES DE MOTIVOS -->
+      <section class="balloons" aria-label="Balões com motivos para te amar">
+        <h2 class="section-title">Motivos para te amar 🎈</h2>
+        <div class="balloon-field">
+          <button class="balloon" type="button" style="--c:#8e5bd6" data-reason="Seu sorriso ilumina até o dia mais cinzento." aria-label="Balão 1: toque para estourar e ver um motivo"></button>
+          <button class="balloon" type="button" style="--c:#4f8fe8" data-reason="Você me faz rir até quando eu não quero." aria-label="Balão 2: toque para estourar e ver um motivo"></button>
+          <button class="balloon" type="button" style="--c:#b48ad8" data-reason="Com você, o simples vira especial." aria-label="Balão 3: toque para estourar e ver um motivo"></button>
+          <button class="balloon" type="button" style="--c:#5bb5ee" data-reason="Seu jeito de cuidar de quem ama." aria-label="Balão 4: toque para estourar e ver um motivo"></button>
+          <button class="balloon" type="button" style="--c:#6a4fc4" data-reason="Você me deixa ser exatamente quem eu sou." aria-label="Balão 5: toque para estourar e ver um motivo"></button>
+          <button class="balloon" type="button" style="--c:#3f6fd1" data-reason="Ao seu lado eu me sinto em casa." aria-label="Balão 6: toque para estourar e ver um motivo"></button>
+          <div class="balloon-heart" id="balloonHeart" aria-hidden="true">❤️</div>
+        </div>
+        <p class="balloon-note" id="balloonNote" role="status" aria-live="polite">Toque nos balões para estourar e descobrir 💭</p>
+        <p class="balloon-count" id="balloonCount">0 de 6 estourados</p>
+      </section>
+
+      <!-- GALERIA POLAROID -->
+      <h2 class="section-title">Pequenos momentos, grandes lembranças 📸</h2>
+      <p style="font-size:.8rem;text-align:center">Toque nas fotos para virar e ler uma mensagem.</p>
+
+      <!-- PROVISÓRIO: imagens de teste embutidas. Depois troque cada src por assets/foto-1.jpg, foto-2.jpg, foto-3.jpg (e ajuste legendas/alt) -->
+      <section class="gallery" aria-label="Galeria de lembranças">
+        <button class="polaroid" type="button" aria-label="Virar foto: Meu lugar favorito" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-01.svg" alt="Foto 1 de vocês">
+              <span class="caption">Meu lugar favorito ❤️</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Meu lugar favorito no mundo é onde posso estar bem pertinho de você.</span></span>
+          </span>
+        </button>
+
+        <button class="polaroid" type="button" aria-label="Virar foto: Seu sorriso" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-02.svg" alt="Foto 2 de vocês">
+              <span class="caption">Seu sorriso 🌷</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Seu sorriso ilumina tudo ao redor e consegue deixar lindo até o dia mais difícil.</span></span>
+          </span>
+        </button>
+
+        <button class="polaroid" type="button" aria-label="Virar foto: Nós e o futuro" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-03.svg" alt="Foto 3 de vocês">
+              <span class="caption">Nós e o futuro ✨</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Que a gente continue colecionando momentos mágicos e escolhendo um ao outro todos os dias.</span></span>
+          </span>
+        </button>
+
+        <button class="polaroid" type="button" aria-label="Virar foto: Domingos juntos" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-04.svg" alt="Foto 4 de vocês">
+              <span class="caption">Domingos juntos ☕</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Qualquer domingo vira o melhor dia da semana quando é ao seu lado.</span></span>
+          </span>
+        </button>
+      </section>
+      <p class="gallery-hint">Deslize (ou arraste, ou use as setas) e toque nas fotos 💌</p>
+
+      <!-- SEGUNDO VARAL (mesmo sentido do primeiro) -->
+      <section class="gallery" aria-label="Mais lembranças">
+        <button class="polaroid" type="button" aria-label="Virar foto: Primeiro encontro" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-05.svg" alt="Foto 5 de vocês">
+              <span class="caption">Primeiro encontro 💌</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Você chegou e o mundo ficou mais bonito.</span></span>
+          </span>
+        </button>
+        <button class="polaroid" type="button" aria-label="Virar foto: Dias de chuva" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-06.svg" alt="Foto 6 de vocês">
+              <span class="caption">Dias de chuva ☔</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Até a chuva fica boa quando é ao seu lado.</span></span>
+          </span>
+        </button>
+        <button class="polaroid" type="button" aria-label="Virar foto: Nosso cantinho" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-07.svg" alt="Foto 7 de vocês">
+              <span class="caption">Nosso cantinho 🏡</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Qualquer lugar vira lar com você.</span></span>
+          </span>
+        </button>
+        <button class="polaroid" type="button" aria-label="Virar foto: Todo dia com você" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-front">
+              <img src="assets/fotos/exemplo-08.svg" alt="Foto 8 de vocês">
+              <span class="caption">Todo dia com você 🌅</span>
+            </span>
+            <span class="polaroid-back"><span class="back-text">Todo amanhecer é melhor porque você existe.</span></span>
+          </span>
+        </button>
+      </section>
+      <p class="gallery-hint">Tem mais lembranças para descobrir 💞</p>
+
+      <!-- RODAPÉ -->
+      <footer class="closing">
+        <h2>Uma última coisa, minha estrela… 💌</h2>
+        <p>Não importa quantos aniversários ainda virão: eu espero estar sempre por perto para celebrar cada um deles ao seu lado. Você merece o mundo e todo o carinho que existe nele.</p>
+        <p>Feliz vida, Alex. Eu te amo&nbsp;demais!&nbsp;❤️</p>
+
+        <div class="ps-note"><b>P.S.</b> Guarde esta página: sempre que sentir saudade, é só voltar aqui. 💌</div>
+
+        <div class="closing-actions">
+          <button class="action-button action-primary" id="celebrateButton" type="button">Celebrar seu dia 🎉</button>
+          <button class="action-button action-secondary" id="closeButton" type="button">Fechar a carta 💌</button>
+        </div>
+        <p class="celebrate-msg" id="celebrateMsg" role="status" aria-live="polite"></p>
+      </footer>
+    </article>
+
+    <p class="hint" id="hint">Uma cartinha feita especialmente para você, Alex. ❤️</p>
+  </section>
+</main>
+
+<script src="conteudo.js"></script>
+<script src="js/aplicar-conteudo.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

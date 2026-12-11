@@ -1,0 +1,8 @@
+Músicas da página.
+
+musica-1.mp3  "Caixinha de música" (faixa de teste gerada por código)
+musica-2.mp3  "Valsa ao piano"     (faixa de teste gerada por código)
+
+Para usar as suas: troque estes arquivos mantendo o nome, ou coloque outros MP3 aqui
+e indique o caminho no conteudo.js (campo "musicas" -> "arquivo").
+Recomendado: MP3 de 96 a 128 kbps, até ~3 MB. Use músicas das quais você tenha direito de uso.

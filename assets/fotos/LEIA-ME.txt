@@ -1,0 +1,8 @@
+Coloque aqui as fotos de vocês (JPG ou PNG).
+
+Sugestão de nomes: foto-01.jpg, foto-02.jpg ... foto-08.jpg
+Depois indique cada uma no conteudo.js, no campo "imagem". Exemplo:
+  { imagem: "assets/fotos/foto-01.jpg", legenda: "...", verso: "..." }
+
+Dicas: fotos na vertical ou quase quadradas ficam melhores, com 800 a 1000 px no lado maior e 100 a 300 KB cada.
+Use nomes em minúsculas, sem espaços nem acentos.

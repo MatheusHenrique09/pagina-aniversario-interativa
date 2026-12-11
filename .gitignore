@@ -1,0 +1,22 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Fotos e músicas PESSOAIS (descomente se o repositório for público)
+# assets/fotos/*
+# !assets/fotos/LEIA-ME.txt
+# assets/audio/*.mp3
+
+# Se você personalizar esta página com dados reais, NÃO publique o conteudo.js nem as fotos pessoais.
+# Mantenha uma cópia genérica no repositório e descomente as linhas abaixo no seu fork privado:
+# conteudo.js
